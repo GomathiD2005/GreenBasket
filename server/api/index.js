@@ -31,6 +31,8 @@ const orderRoutes = require('../routes/orderRoutes');
 const paymentRoutes = require('../routes/paymentRoutes');
 const adminRoutes = require('../routes/adminRoutes');
 const categoryRoutes = require('../routes/categoryRoutes');
+const crmRoutes = require('../routes/crmRoutes');
+const complaintRoutes = require('../routes/complaintRoutes');
 
 // ─────────────────────────────────────────────────────────────────────
 // EXPRESS APP SETUP
@@ -208,6 +210,8 @@ app.get('/', (req, res) => {
       chatbot: "/api/chatbot",
       admin: "/api/admin",
       categories: "/api/categories",
+      crm: "/api/admin/crm",
+      complaints: "/api/complaints",
     }
   });
 });
@@ -269,6 +273,12 @@ app.use('/api/categories', categoryRoutes);
 
 /** Admin routes (dashboard, stats, manage products/users/orders) */
 app.use('/api/admin', adminRoutes);
+
+/** Admin CRM routes (customers, complaints, reviews, campaigns, email logs) */
+app.use('/api/admin/crm', crmRoutes);
+
+/** Public complaint intake */
+app.use('/api/complaints', complaintRoutes);
 
 // ─────────────────────────────────────────────────────────────────────
 // ERROR HANDLING

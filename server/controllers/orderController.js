@@ -7,6 +7,7 @@
 
 const Order = require('../models/Order');
 const Product = require('../models/Product');
+const { sendOrderConfirmationEmail } = require('../services/emailService');
 
 /**
  * @route   POST /api/orders/place
@@ -164,6 +165,10 @@ const placeOrder = async (req, res) => {
         })
       )
     );
+
+    sendOrderConfirmationEmail(req.user, order).catch((error) => {
+      console.error('[ORDER] Confirmation email failed:', error.message);
+    });
 
     // ── Return success response ───────────────────────────────────────
     res.status(201).json({

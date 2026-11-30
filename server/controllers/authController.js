@@ -9,7 +9,7 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
-const { sendPasswordResetEmail } = require('../services/emailService');
+const { sendPasswordResetEmail, sendWelcomeEmail } = require('../services/emailService');
 
 /** JWT token expiration time */
 const JWT_EXPIRES_IN = '7d';
@@ -71,6 +71,10 @@ const register = async (req, res) => {
 
     // ── Generate JWT token ───────────────────────────────────────────
     const token = generateToken(user._id, user.role);
+
+    sendWelcomeEmail(user).catch((error) => {
+      console.error('[AUTH] Welcome email failed:', error.message);
+    });
 
     // ── Return success response (password excluded via toJSON method) ─
     res.status(201).json({
@@ -158,6 +162,10 @@ const login = async (req, res) => {
 
     // ── Generate JWT token ───────────────────────────────────────────
     const token = generateToken(user._id, user.role);
+
+    User.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } }).catch(
+      (error) => console.error('[AUTH] lastLoginAt update failed:', error.message)
+    );
 
     // ── Return success response ──────────────────────────────────────
     res.status(200).json({

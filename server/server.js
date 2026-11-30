@@ -27,6 +27,8 @@ const orderRoutes = require('./routes/orderRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
+const crmRoutes = require('./routes/crmRoutes');
+const complaintRoutes = require('./routes/complaintRoutes');
 
 // ─────────────────────────────────────────────────────────────────────
 // APP INITIALIZATION
@@ -128,6 +130,12 @@ app.use('/api/categories', categoryRoutes);
 /** Admin routes (dashboard, products, orders, users, categories, analytics) */
 app.use('/api/admin', adminRoutes);
 
+/** Admin CRM routes (customers, complaints, reviews, campaigns, email logs) */
+app.use('/api/admin/crm', crmRoutes);
+
+/** Public complaint intake */
+app.use('/api/complaints', complaintRoutes);
+
 // ─────────────────────────────────────────────────────────────────────
 // ERROR HANDLING
 // ─────────────────────────────────────────────────────────────────────
@@ -176,6 +184,26 @@ function validateEnv() {
   return missing.length === 0;
 }
 
+function startCrmAutomation() {
+  if (process.env.ENABLE_EMAIL_AUTOMATION !== 'true') return;
+
+  const { runBirthdayAutomation } = require('./services/crmAutomationService');
+  const run = () =>
+    runBirthdayAutomation()
+      .then((summary) => {
+        console.log(
+          `[CRM AUTOMATION] Birthday emails: sent=${summary.sent} failed=${summary.failed} skipped=${summary.skipped} alreadySent=${summary.alreadySent}`
+        );
+      })
+      .catch((error) => {
+        console.error('[CRM AUTOMATION] Birthday run failed:', error.message);
+      });
+
+  setTimeout(run, 60 * 1000).unref?.();
+  setInterval(run, 6 * 60 * 60 * 1000).unref?.();
+  console.log('  ✉️  CRM birthday email automation enabled');
+}
+
 /**
  * Connect to MongoDB and start the Express server.
  * WAITS for MongoDB connection before accepting requests.
@@ -219,6 +247,8 @@ const startServer = async () => {
       console.log(`  🔗 Client URL:  ${process.env.CLIENT_URL || 'not set'}`);
       console.log('═══════════════════════════════════════════════\n');
     });
+
+    startCrmAutomation();
 
   } catch (error) {
     console.error('\n❌ FATAL: Failed to connect to MongoDB');

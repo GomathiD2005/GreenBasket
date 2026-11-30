@@ -9,7 +9,7 @@
 const mongoose = require('mongoose');
 
 /** Valid order status values */
-const ORDER_STATUSES = ['Pending', 'Processing', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+const ORDER_STATUSES = ['Pending', 'Processing', 'Confirmed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
 
 /** Valid payment methods */
 const PAYMENT_METHODS = ['COD', 'UPI', 'Card', 'NetBanking', 'Online'];

@@ -8,6 +8,7 @@ const Product = require('../models/Product');
 const Order = require('../models/Order');
 const User = require('../models/User');
 const Category = require('../models/Category');
+const { sendOrderStatusEmail } = require('../services/emailService');
 
 /* ═══════════════════════════════════════════════════════════════════════
    CATEGORY MAPPING for Pie Charts
@@ -382,7 +383,7 @@ const getAllOrders = async (req, res) => {
 const updateOrderStatus = async (req, res) => {
   try {
     const { status } = req.body;
-    const validStatuses = ['Pending', 'Processing', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+    const validStatuses = ['Pending', 'Processing', 'Confirmed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
 
     if (!status || !validStatuses.includes(status)) {
       return res.status(400).json({
@@ -395,6 +396,8 @@ const updateOrderStatus = async (req, res) => {
     if (!order) {
       return res.status(404).json({ success: false, message: 'Order not found.' });
     }
+
+    const previousStatus = order.status;
 
     // Update payment status if delivered
     if (status === 'Delivered') {
@@ -412,6 +415,21 @@ const updateOrderStatus = async (req, res) => {
 
     order.status = status;
     await order.save();
+
+    if (order.status !== previousStatus) {
+      User.findById(order.userId)
+        .select('name email')
+        .lean()
+        .then((owner) => {
+          if (owner) {
+            return sendOrderStatusEmail(owner, order, status);
+          }
+          return null;
+        })
+        .catch((error) => {
+          console.error('[ADMIN] Order status email failed:', error.message);
+        });
+    }
 
     res.status(200).json({
       success: true,

@@ -8,6 +8,7 @@ const Razorpay = require('razorpay');
 const crypto = require('crypto');
 const Order = require('../models/Order');
 const Product = require('../models/Product');
+const { sendPaymentConfirmationEmail } = require('../services/emailService');
 
 /**
  * Lazy-initialize Razorpay so missing keys don't crash the server on startup.
@@ -138,6 +139,10 @@ const verifyPayment = async (req, res) => {
         Product.findByIdAndUpdate(item.productId, { $inc: { stock: -item.qty } })
       )
     );
+
+    sendPaymentConfirmationEmail(req.user, newOrder).catch((error) => {
+      console.error('[PAYMENT] Confirmation email failed:', error.message);
+    });
 
     return res.status(201).json({
       success: true,
