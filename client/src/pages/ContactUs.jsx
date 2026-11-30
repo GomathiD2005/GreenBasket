@@ -1,31 +1,29 @@
 /**
  * @file client/src/pages/ContactUs.jsx
- * @description Contact Us page with contact info and EmailJS-powered contact form.
+ * @description Contact Us page with contact info and CRM-backed complaint form.
  * Route: /contact
- * 
- * EmailJS Configuration:
- * - Public Key: DvGqqb5LgEqqsIZF7
- * - Service ID: service_thw34pu
- * - Template ID: template_x14cx9p
  */
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import emailjs from '@emailjs/browser';
+import api from '../utils/api';
 import {
   FaArrowLeft, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope,
   FaClock, FaPaperPlane, FaCheckCircle, FaSpinner,
 } from 'react-icons/fa';
 
-// EmailJS Configuration
-const EMAILJS_PUBLIC_KEY = 'DvGqqb5LgEqqsIZF7';
-const EMAILJS_SERVICE_ID = 'service_thw34pu';
-const EMAILJS_TEMPLATE_ID = 'template_x14cx9p';
-
 function ContactUs() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    category: 'Other',
+    subject: '',
+    message: '',
+  });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [ticketId, setTicketId] = useState('');
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
@@ -37,13 +35,11 @@ function ContactUs() {
     setError('');
     setSuccess(false);
 
-    // Validate form fields
     if (!form.name.trim() || !form.email.trim() || !form.subject.trim() || !form.message.trim()) {
-      setError('Please fill in all fields.');
+      setError('Please fill in all required fields.');
       return;
     }
 
-    // Validate email format
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       setError('Please enter a valid email address.');
       return;
@@ -52,37 +48,28 @@ function ContactUs() {
     setLoading(true);
 
     try {
-      // Send email via EmailJS
-      // Template variables should match your EmailJS template placeholders
-      const templateParams = {
-        from_name: form.name,
-        from_email: form.email,
-        subject: form.subject,
-        message: form.message,
-        to_name: 'Greencart Team', // Replace with your name/team name
-      };
+      const res = await api.post('/complaints', form);
 
-      const response = await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        templateParams,
-        EMAILJS_PUBLIC_KEY
-      );
-
-      console.log('EmailJS response:', response);
-
-      if (response.status === 200) {
+      if (res.data.success) {
+        setTicketId(res.data.data?.complaintId || '');
         setSuccess(true);
-        setForm({ name: '', email: '', subject: '', message: '' });
-        
-        // Auto-hide success message after 5 seconds
-        setTimeout(() => setSuccess(false), 5000);
+        setForm({
+          name: '',
+          email: '',
+          phone: '',
+          category: 'Other',
+          subject: '',
+          message: '',
+        });
+        setTimeout(() => setSuccess(false), 8000);
       } else {
-        throw new Error('Email send failed');
+        throw new Error(res.data.message || 'Complaint submission failed');
       }
     } catch (err) {
-      console.error('EmailJS error:', err);
-      setError('Failed to send message. Please try again or contact us directly at kavigomzz@gmail.com');
+      setError(
+        err.response?.data?.message ||
+          'Failed to send message. Please try again or contact us directly at kavigomzz@gmail.com'
+      );
     } finally {
       setLoading(false);
     }
@@ -175,7 +162,10 @@ function ContactUs() {
                 <FaCheckCircle className="text-lg flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-sm">Message sent successfully!</p>
-                  <p className="text-xs mt-0.5">We'll get back to you within 24 hours.</p>
+                  <p className="text-xs mt-0.5">
+                    {ticketId ? `Your complaint ID is ${ticketId}. ` : ''}
+                    We'll get back to you within 24 hours.
+                  </p>
                 </div>
               </div>
             )}
@@ -218,6 +208,42 @@ function ContactUs() {
                              placeholder:text-gray-400 outline-none transition-all
                              focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  placeholder="+91 98765 43210"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-900
+                             placeholder:text-gray-400 outline-none transition-all
+                             focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  Category
+                </label>
+                <select
+                  name="category"
+                  value={form.category}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-900
+                             outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                >
+                  <option>Order</option>
+                  <option>Product</option>
+                  <option>Delivery</option>
+                  <option>Payment</option>
+                  <option>Account</option>
+                  <option>Other</option>
+                </select>
               </div>
 
               <div>

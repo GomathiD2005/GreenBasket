@@ -44,6 +44,7 @@ const statusColors = {
   Processing: 'bg-emerald-50 text-emerald-600 border border-emerald-200',
   Confirmed: 'bg-teal-50 text-teal-600 border border-teal-200',
   Shipped: 'bg-emerald-50 text-emerald-600 border border-emerald-200',
+  'Out for Delivery': 'bg-teal-50 text-teal-600 border border-teal-200',
   Delivered: 'bg-emerald-50 text-emerald-600 border border-emerald-200',
   Cancelled: 'bg-red-50 text-red-600 border border-red-200',
 };

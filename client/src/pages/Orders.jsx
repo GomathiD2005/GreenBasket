@@ -18,8 +18,10 @@ import {
 /** Status badge styling configuration */
 const STATUS_STYLES = {
   Pending:    { bg: 'bg-amber-50',   text: 'text-amber-700',  border: 'border-amber-200' },
+  Processing: { bg: 'bg-sky-50',     text: 'text-sky-700',    border: 'border-sky-200' },
   Confirmed:  { bg: 'bg-emerald-50',    text: 'text-emerald-700',   border: 'border-emerald-200' },
   Shipped:    { bg: 'bg-emerald-50',  text: 'text-emerald-700', border: 'border-emerald-200' },
+  'Out for Delivery': { bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200' },
   Delivered:  { bg: 'bg-emerald-50', text: 'text-emerald-700',border: 'border-emerald-200' },
   Cancelled:  { bg: 'bg-red-50',     text: 'text-red-700',    border: 'border-red-200' },
 };
@@ -36,6 +38,7 @@ function getTimelineStep(status) {
   switch (status) {
     case 'Confirmed': return 0;
     case 'Shipped': return 1;
+    case 'Out for Delivery': return 2;
     case 'Delivered': return 3;
     case 'Cancelled': return -1;
     default: return -1;

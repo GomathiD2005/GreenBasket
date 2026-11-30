@@ -28,6 +28,7 @@ const STATUS_COLORS = {
   Processing: '#10B981',
   Confirmed: '#0D9488',
   Shipped: '#10B981',
+  'Out for Delivery': '#0D9488',
   Delivered: '#22C55E',
   Cancelled: '#EF4444',
 };

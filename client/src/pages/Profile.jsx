@@ -169,6 +169,7 @@ function Profile() {
     Processing: 'bg-emerald-100 text-emerald-700',
     Confirmed: 'bg-teal-100 text-teal-700',
     Shipped: 'bg-emerald-100 text-emerald-700',
+    'Out for Delivery': 'bg-teal-100 text-teal-700',
     Delivered: 'bg-emerald-100 text-emerald-700',
     Cancelled: 'bg-red-100 text-red-700',
   };

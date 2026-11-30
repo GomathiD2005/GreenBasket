@@ -29,7 +29,10 @@ const formatTime = (date) => {
 const getStatusConfig = (status) => {
   const configs = {
     Pending: { icon: <FaClock />, color: 'text-amber-600', bgColor: 'bg-amber-50', label: 'Pending' },
+    Processing: { icon: <FaClock />, color: 'text-sky-600', bgColor: 'bg-sky-50', label: 'Processing' },
+    Confirmed: { icon: <FaCheckCircle />, color: 'text-teal-600', bgColor: 'bg-teal-50', label: 'Confirmed' },
     Shipped: { icon: <FaTruck />, color: 'text-emerald-600', bgColor: 'bg-emerald-50', label: 'Shipped' },
+    'Out for Delivery': { icon: <FaTruck />, color: 'text-teal-600', bgColor: 'bg-teal-50', label: 'Out for Delivery' },
     Delivered: { icon: <FaCheckCircle />, color: 'text-emerald-600', bgColor: 'bg-emerald-50', label: 'Delivered' },
     Cancelled: { icon: <FaTimesCircle />, color: 'text-red-600', bgColor: 'bg-red-50', label: 'Cancelled' },
   };

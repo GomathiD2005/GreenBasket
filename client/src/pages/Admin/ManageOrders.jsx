@@ -9,13 +9,14 @@ import toast from 'react-hot-toast';
 import api from '../../utils/api';
 import DataTable from '../../components/Admin/DataTable';
 
-const STATUS_OPTIONS = ['All', 'Pending', 'Processing', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+const STATUS_OPTIONS = ['All', 'Pending', 'Processing', 'Confirmed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
 
 const statusColors = {
   Pending: 'bg-yellow-100 text-yellow-800 border-yellow-300',
   Processing: 'bg-emerald-100 text-emerald-800 border-emerald-300',
   Confirmed: 'bg-teal-100 text-teal-800 border-teal-300',
   Shipped: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+  'Out for Delivery': 'bg-teal-100 text-teal-800 border-teal-300',
   Delivered: 'bg-emerald-100 text-emerald-800 border-emerald-300',
   Cancelled: 'bg-red-100 text-red-800 border-red-300',
 };
