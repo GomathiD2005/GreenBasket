@@ -71,6 +71,50 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    whatsapp: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    dateOfBirth: {
+      type: Date,
+      default: null,
+    },
+    gender: {
+      type: String,
+      enum: ['', 'Male', 'Female', 'Other', 'Prefer not to say'],
+      default: '',
+    },
+    marketingConsent: {
+      type: Boolean,
+      default: false,
+    },
+    tags: {
+      type: [String],
+      default: [],
+    },
+    crmNotes: [
+      {
+        text: {
+          type: String,
+          required: true,
+          trim: true,
+          maxlength: 2000,
+        },
+        createdBy: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'User',
+        },
+        createdAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+    lastLoginAt: {
+      type: Date,
+      default: null,
+    },
     googleId: {
       type: String,
       default: null,
@@ -132,6 +176,10 @@ userSchema.methods.toJSON = function () {
   delete user.password;
   return user;
 };
+
+userSchema.index({ tags: 1 });
+userSchema.index({ marketingConsent: 1 });
+userSchema.index({ dateOfBirth: 1 });
 
 const User = mongoose.model('User', userSchema);
 

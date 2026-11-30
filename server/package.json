@@ -30,6 +30,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.24.1",
     "multer": "^2.2.0",
+    "nodemailer": "^10.6.3",
     "razorpay": "^2.9.6",
     "resend": "^6.17.2",
     "string-similarity": "^4.0.4",
