@@ -14,6 +14,11 @@ import AdminNavbar from './AdminNavbar';
 /** Map pathnames to page titles */
 const PAGE_TITLES = {
   '/admin/dashboard': 'Dashboard',
+  '/admin/crm': 'CRM Overview',
+  '/admin/customers': 'Customers',
+  '/admin/complaints': 'Complaints',
+  '/admin/reviews': 'Reviews',
+  '/admin/email-logs': 'Email Logs',
   '/admin/products': 'Products',
   '/admin/products/add': 'Add Product',
   '/admin/orders': 'Orders',

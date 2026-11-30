@@ -16,11 +16,20 @@ import {
   HiOutlineArrowLeftOnRectangle,
   HiOutlineXMark,
   HiOutlineTag,
+  HiOutlineUserGroup,
+  HiOutlineChatBubbleLeftRight,
+  HiOutlineEnvelope,
+  HiOutlineStar,
 } from 'react-icons/hi2';
 import { useAuth } from '../../context/AuthContext';
 
 const navItems = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: HiOutlineChartPie },
+  { to: '/admin/crm', label: 'CRM Overview', icon: HiOutlineUserGroup },
+  { to: '/admin/customers', label: 'Customers', icon: HiOutlineUsers },
+  { to: '/admin/complaints', label: 'Complaints', icon: HiOutlineChatBubbleLeftRight },
+  { to: '/admin/reviews', label: 'Reviews', icon: HiOutlineStar },
+  { to: '/admin/email-logs', label: 'Email Logs', icon: HiOutlineEnvelope },
   { to: '/admin/categories', label: 'Categories', icon: HiOutlineTag },
   { to: '/admin/products', label: 'Products', icon: HiOutlineCube },
   { to: '/admin/products/add', label: 'Add Product', icon: HiOutlinePlusCircle },

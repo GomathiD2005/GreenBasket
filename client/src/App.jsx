@@ -42,6 +42,11 @@ import EditProduct from './pages/Admin/EditProduct';
 import ManageOrders from './pages/Admin/ManageOrders';
 import ManageUsers from './pages/Admin/ManageUsers';
 import Analytics from './pages/Admin/Analytics';
+import CrmDashboard from './pages/Admin/CrmDashboard';
+import CrmCustomers from './pages/Admin/CrmCustomers';
+import CrmComplaints from './pages/Admin/CrmComplaints';
+import CrmReviews from './pages/Admin/CrmReviews';
+import EmailLogs from './pages/Admin/EmailLogs';
 
 /* ── Loading Spinner Component ─────────────────────────────────────── */
 
@@ -209,6 +214,11 @@ function AppContent() {
           >
             <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="crm" element={<CrmDashboard />} />
+            <Route path="customers" element={<CrmCustomers />} />
+            <Route path="complaints" element={<CrmComplaints />} />
+            <Route path="reviews" element={<CrmReviews />} />
+            <Route path="email-logs" element={<EmailLogs />} />
             <Route path="categories" element={<ManageCategories />} />
             <Route path="products" element={<ManageProducts />} />
             <Route path="products/add" element={<AddProduct />} />
