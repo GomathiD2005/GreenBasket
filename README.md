@@ -62,7 +62,7 @@ Whether you're a developer looking for a reference MERN project, a student build
 </p>
 
 <p align="center">
-  <a href="https://github.com/gkdhass"><img src="https://img.shields.io/badge/GitHub-gkdhass-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
+  <a href="https://github.com/GomathiD2005"><img src="https://img.shields.io/badge/GitHub-GomathiD2005-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
 </p>
 
 ---
