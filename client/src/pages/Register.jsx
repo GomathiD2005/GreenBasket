@@ -323,7 +323,7 @@ function Register() {
                     if (errors.phone) setErrors((p) => ({ ...p, phone: '' }));
                   }}
                   onBlur={() => handleBlur('phone', phone)}
-                  placeholder="9876543210"
+                  placeholder="9000000000"
                   maxLength={10}
                   className={`w-full pl-10 pr-4 py-3 rounded-xl border bg-white text-gray-900
                              placeholder:text-gray-400 outline-none transition-all duration-200

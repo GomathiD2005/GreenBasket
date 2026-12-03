@@ -149,7 +149,7 @@ async function seedDatabase() {
           { productId: products[5]._id, name: products[5].name, image: products[5].image, brand: products[5].brand, qty: 1, price: products[5].price },
         ],
         deliveryAddress: {
-          fullName: 'Test User', phone: '9876543210',
+          fullName: 'Test User', phone: '9000000000',
           addressLine1: '123 MG Road', addressLine2: 'Apt 4B',
           city: 'Bangalore', state: 'Karnataka', pincode: '560001',
         },
@@ -169,7 +169,7 @@ async function seedDatabase() {
           { productId: products[30]._id, name: products[30].name, image: products[30].image, brand: products[30].brand, qty: 1, price: products[30].price },
         ],
         deliveryAddress: {
-          fullName: 'Test User', phone: '9876543210',
+          fullName: 'Test User', phone: '9000000000',
           addressLine1: '123 MG Road', addressLine2: 'Apt 4B',
           city: 'Bangalore', state: 'Karnataka', pincode: '560001',
         },

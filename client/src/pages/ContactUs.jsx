@@ -114,7 +114,7 @@ function ContactUs() {
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-gray-800">Phone</h3>
-                  <p className="text-sm text-gray-500">+91 86103 26514</p>
+                  <p className="text-sm text-gray-500">+91 90000 00000</p>
                 </div>
               </div>
 
@@ -219,7 +219,7 @@ function ContactUs() {
                   name="phone"
                   value={form.phone}
                   onChange={handleChange}
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 90000 00000"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-900
                              placeholder:text-gray-400 outline-none transition-all
                              focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"

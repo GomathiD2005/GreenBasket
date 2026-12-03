@@ -93,6 +93,33 @@ app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Vercel rewrites all /api/* requests to the single api/index.js function and
+// passes the original path in `originalPath`. Restore it before route matching.
+app.use((req, res, next) => {
+  const { originalPath } = req.query;
+
+  if (typeof originalPath !== 'string' || !originalPath) {
+    return next();
+  }
+
+  const params = new URLSearchParams();
+  Object.entries(req.query).forEach(([key, value]) => {
+    if (key === 'originalPath') return;
+
+    if (Array.isArray(value)) {
+      value.forEach((item) => params.append(key, item));
+    } else if (value !== undefined) {
+      params.append(key, value);
+    }
+  });
+
+  const apiPath = originalPath.startsWith('/') ? originalPath : `/${originalPath}`;
+  const queryString = params.toString();
+
+  req.url = `/api${apiPath}${queryString ? `?${queryString}` : ''}`;
+  next();
+});
+
 // ─────────────────────────────────────────────────────────────────────
 // CACHED MONGODB CONNECTION (Critical for Serverless Performance)
 // ─────────────────────────────────────────────────────────────────────

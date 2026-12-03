@@ -90,7 +90,7 @@ function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <FaPhoneAlt className="text-[#10B981] flex-shrink-0" size={14} />
-              <span className="text-gray-600">+91 86103 26514</span>
+              <span className="text-gray-600">+91 90000 00000</span>
             </li>
             <li className="flex items-center gap-2">
               <FaEnvelope className="text-[#10B981] flex-shrink-0" size={14} />
