@@ -1,7 +1,7 @@
 /**
  * @file server/seed/seedData.js
  * @description Database seeder script for Greencart.
- * Populates MongoDB with 500 products, FAQs, and test user with orders.
+ * Populates MongoDB with 350 products, FAQs, and test user with orders.
  * Run with: npm run seed (from the server directory)
  *
  * WARNING: This script drops existing data before seeding!
@@ -97,7 +97,7 @@ const sampleFAQs = [
 
 /**
  * Seeds the database with sample data.
- * Generates ~500 products, 10 FAQs, 1 test user, and sample orders.
+ * Generates ~350 products, 10 FAQs, 1 test user, and sample orders.
  * Drops all existing data before seeding.
  */
 async function seedDatabase() {
